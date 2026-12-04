@@ -1,0 +1,254 @@
+@import "tailwindcss";
+
+@theme {
+  --color-espresso: var(--theme-bg);
+  --color-roast: var(--theme-surface);
+  --color-milk: var(--theme-ink);
+  --color-clay: var(--theme-muted);
+  --color-crema: var(--theme-accent);
+  --color-crema-light: var(--theme-accent-hover);
+  --color-hairline: var(--theme-border);
+  --color-btn-bg: var(--theme-btn-bg);
+  --color-btn-ink: var(--theme-btn-ink);
+
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --animate-theme-icon-pop: themeIconPop 480ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Typed CSS custom properties enable buttery-smooth native color interpolation on :root
+   without expensive universal (*) selector transitions */
+@property --theme-bg {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #F4EDE4;
+}
+
+@property --theme-surface {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #ECE2D5;
+}
+
+@property --theme-ink {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #1A130F;
+}
+
+@property --theme-muted {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #6C5C50;
+}
+
+@property --theme-accent {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #B4653A;
+}
+
+@property --theme-accent-hover {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #8F4A24;
+}
+
+@property --theme-border {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: rgba(26, 19, 15, 0.14);
+}
+
+@property --theme-btn-bg {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #1A130F;
+}
+
+@property --theme-btn-ink {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #F5EFE6;
+}
+
+/* Light Mode (Warm Editorial Cream matching reference video) */
+:root {
+  --theme-bg: #F4EDE4;
+  --theme-surface: #ECE2D5;
+  --theme-ink: #1A130F;
+  --theme-muted: #6C5C50;
+  --theme-accent: #B4653A;
+  --theme-accent-hover: #8F4A24;
+  --theme-border: rgba(26, 19, 15, 0.14);
+  --theme-btn-bg: #1A130F;
+  --theme-btn-ink: #F5EFE6;
+  --theme-glow-1: rgba(210, 148, 96, 0.24);
+  --theme-glow-2: rgba(180, 101, 58, 0.1);
+}
+
+/* Dark Mode (KŌHĪ Dark Espresso from PRD) */
+html.theme-dark {
+  --theme-bg: #0E0C0B;
+  --theme-surface: #181412;
+  --theme-ink: #F5EBE0;
+  --theme-muted: #A3968B;
+  --theme-accent: #C87D55;
+  --theme-accent-hover: #DFA17E;
+  --theme-border: rgba(245, 235, 224, 0.13);
+  --theme-btn-bg: #C87D55;
+  --theme-btn-ink: #0E0C0B;
+  --theme-glow-1: rgba(200, 125, 85, 0.22);
+  --theme-glow-2: rgba(124, 68, 38, 0.1);
+}
+
+@layer base {
+  html {
+    background-color: var(--theme-bg);
+    color: var(--theme-ink);
+    font-family: var(--font-sans);
+    scroll-behavior: auto;
+    overflow-x: hidden;
+    transition:
+      --theme-bg 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+      --theme-surface 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+      --theme-ink 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+      --theme-muted 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+      --theme-accent 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+      --theme-accent-hover 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+      --theme-border 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+      --theme-btn-bg 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+      --theme-btn-ink 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--theme-bg);
+    color: var(--theme-ink);
+    overflow-x: hidden;
+  }
+}
+
+/* Native GPU View Transitions API circular reveal for ultra-smooth 60 FPS Light <-> Dark morph */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 2;
+}
+
+@keyframes themeIconPop {
+  0% {
+    transform: rotate(-55deg) scale(0.72);
+    opacity: 0.4;
+  }
+  70% {
+    transform: rotate(8deg) scale(1.1);
+    opacity: 1;
+  }
+  100% {
+    transform: rotate(0deg) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes pulseRing {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.75;
+  }
+  50% {
+    transform: scale(1.45);
+    opacity: 0.2;
+  }
+}
+
+@keyframes floatCue {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(4px);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0%);
+  }
+}
+
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-pulse-ring {
+  animation: pulseRing 2.4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.animate-float-cue {
+  animation: floatCue 2.2s ease-in-out infinite;
+}
+
+.animate-slide-in-right {
+  animation: slideInRight 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-toast-in {
+  animation: toastIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.writing-vertical {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    transition: none;
+  }
+  .animate-pulse-ring,
+  .animate-float-cue,
+  .animate-theme-icon-pop {
+    animation: none !important;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--theme-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(180, 101, 58, 0.36);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(180, 101, 58, 0.62);
+}
